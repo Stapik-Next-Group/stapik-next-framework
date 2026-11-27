@@ -1,0 +1,19 @@
+name: manual
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or tag to build
+        default: develop
+      full:
+        description: Run the full matrix
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    with:
+      full: ${{ inputs.full }}
+      ref: ${{ inputs.ref }}

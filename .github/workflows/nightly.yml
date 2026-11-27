@@ -1,0 +1,30 @@
+name: nightly
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commits.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+      - id: commits
+        run: |
+          if [ -n "$(git log --since='24 hours ago' --format=%H -n 1)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: changes
+    if: ${{ needs.changes.outputs.changed == 'true' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      full: true
+      ref: develop

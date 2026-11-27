@@ -1,0 +1,1 @@
+#include <stapik/cloud/ModuleName.hpp>

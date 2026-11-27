@@ -1,0 +1,6 @@
+#include <stapik/@module@/ModuleName.hpp>
+
+int main()
+{
+    return stapik::@module@::moduleName == "@module@" ? 0 : 1;
+}

@@ -1,0 +1,1 @@
+#include <stapik/ui/ModuleName.hpp>

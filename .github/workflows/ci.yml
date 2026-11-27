@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/get-cmake@latest
+      - run: sudo apt-get update && sudo apt-get install -y libgtkmm-4.0-dev pkg-config
+      - run: cmake --preset linux-debug
+      - run: cmake --build --preset linux-debug
+      - run: ctest --preset linux-debug
+
+  linux-no-gtk:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        preset: [linux-no-ui, linux-asan-ubsan, linux-tsan]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/get-cmake@latest
+      - run: cmake --preset ${{ matrix.preset }}
+      - run: cmake --build --preset ${{ matrix.preset }}
+      - run: ctest --preset ${{ matrix.preset }}
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/get-cmake@latest
+      - run: cmake --preset windows-msvc
+      - run: cmake --build --preset windows-msvc
+      - run: ctest --preset windows-msvc

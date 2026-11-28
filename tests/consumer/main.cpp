@@ -1,4 +1,4 @@
-#include <stapik/core/ModuleName.hpp>
+#include <stapik/core/module_name.hpp>
 
 int main()
 {

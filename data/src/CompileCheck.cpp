@@ -1,1 +1,0 @@
-#include <stapik/data/ModuleName.hpp>

@@ -37,11 +37,14 @@
     },
     {
       "name": "windows-msvc",
-      "generator": "Visual Studio 17 2022",
-      "architecture": "x64",
+      "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
-      "cacheVariables": { "STAPIK_BUILD_UI": "OFF" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_COMPILER": "cl",
+        "STAPIK_BUILD_UI": "OFF"
+      }
     }
   ],
   "buildPresets": [

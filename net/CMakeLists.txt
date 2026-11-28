@@ -1,3 +1,3 @@
 stapik_add_module(net
-        SOURCES src/CompileCheck.cpp
+        SOURCES src/compile_check.cpp
         DEPENDS core platform)

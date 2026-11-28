@@ -6,7 +6,7 @@ endif()
 
 foreach(module IN LISTS smoke_modules)
     set(smoke_source "${CMAKE_CURRENT_BINARY_DIR}/${module}_smoke.cpp")
-    configure_file(SmokeTest.cpp.in "${smoke_source}" @ONLY)
+    configure_file(smoke_test.cpp.in "${smoke_source}" @ONLY)
 
     add_executable(stapik_smoke_${module} "${smoke_source}")
     target_link_libraries(stapik_smoke_${module} PRIVATE stapik::${module} stapik::options)

@@ -1,2 +1,3 @@
 stapik_add_module(core SOURCES
-        src/CompileCheck.cpp)
+        src/compile_check.cpp
+        src/error.cpp)

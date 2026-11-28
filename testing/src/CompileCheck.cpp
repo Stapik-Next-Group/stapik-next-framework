@@ -1,1 +1,0 @@
-#include <stapik/testing/ModuleName.hpp>

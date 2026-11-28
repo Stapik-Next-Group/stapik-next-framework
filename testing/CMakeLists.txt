@@ -1,3 +1,3 @@
 stapik_add_module(testing
-        SOURCES src/CompileCheck.cpp
+        SOURCES src/compile_check.cpp
         DEPENDS core)

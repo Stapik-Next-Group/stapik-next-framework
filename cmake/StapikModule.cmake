@@ -21,6 +21,7 @@ function(stapik_add_module name)
 
     add_library(stapik_${name} STATIC ${module_SOURCES})
     add_library(stapik::${name} ALIAS stapik_${name})
+    target_compile_features(stapik_${name} PUBLIC cxx_std_23)
 
     set_target_properties(stapik_${name} PROPERTIES CXX_EXTENSIONS OFF)
 
